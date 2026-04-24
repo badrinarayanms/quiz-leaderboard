@@ -8,6 +8,7 @@ import com.badri.quiz_leaderboard.service.SubmissionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.util.List;
@@ -25,13 +26,15 @@ public class QuizLeaderboardApplication implements CommandLineRunner {
 	private SubmissionService submissionService;
 
 	public static void main(String[] args) {
-		SpringApplication.run(QuizLeaderboardApplication.class, args);
+		SpringApplication app = new SpringApplication(QuizLeaderboardApplication.class);
+		app.setWebApplicationType(WebApplicationType.NONE); // ✅ THIS
+		app.run(args);
 	}
 
 	@Override
 	public void run(String... args) throws Exception {
 
-		String regNo = "2024CS101"; // CHANGE THIS
+		String regNo = "RA2311003020270"; // CHANGE THIS
 
 		List<Event> events = apiService.fetchAllEvents(regNo);
 

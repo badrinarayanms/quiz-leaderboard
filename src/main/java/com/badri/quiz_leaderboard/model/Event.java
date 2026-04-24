@@ -38,4 +38,8 @@ public class Event {
     public void setScore(int score) {
         this.score = score;
     }
+    @Override
+    public String toString() {
+        return "Participant: " + participant + ", Round: " + roundId + ", Score: " + score;
+    }
 }

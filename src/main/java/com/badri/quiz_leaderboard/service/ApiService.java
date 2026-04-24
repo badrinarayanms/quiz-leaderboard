@@ -19,14 +19,28 @@ public class ApiService {
         List<Event> allEvents = new ArrayList<>();
 
         for (int i = 0; i < 10; i++) {
+
             String url = BASE_URL + regNo + "&poll=" + i;
-            ApiResponse response = restTemplate.getForObject(url, ApiResponse.class);
+
+            ApiResponse response = null;
+            int retries = 3;
+
+            while (retries > 0) {
+                try {
+                    response = restTemplate.getForObject(url, ApiResponse.class);
+                    if (response != null) break;
+                } catch (Exception e) {
+                    retries--;
+                    System.out.println("Retrying poll " + i + "...");
+                    Thread.sleep(3000);
+                }
+            }
 
             if (response != null && response.getEvents() != null) {
                 allEvents.addAll(response.getEvents());
             }
 
-            Thread.sleep(5000); // 5 sec delay
+            Thread.sleep(5000);
         }
 
         return allEvents;

@@ -28,4 +28,9 @@ public class LeaderboardEntry {
     public void setTotalScore(int totalScore) {
         this.totalScore = totalScore;
     }
+    @Override
+    public String toString() {
+        return "Participant: " + participant + ", Score: " + totalScore;
+    }
+
 }
